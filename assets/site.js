@@ -88,4 +88,36 @@
     if (text.scrollHeight > text.clientHeight + 4) text.classList.add('lang');
     else knopf.hidden = true;
   });
+
+  // Suchleiste + Längen-Knöpfe auf Kategorie-, Reihen- und Längenseiten: filtert die Karten sofort
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  document.querySelectorAll('.filterleiste').forEach(function (leiste) {
+    var bereich = leiste.closest('section') || document;
+    var feld = leiste.querySelector('input');
+    var leer = bereich.querySelector('.filter-leer');
+    var knoepfe = leiste.querySelectorAll('.laenge-knoepfe button');
+    var karten = Array.prototype.slice.call(bereich.querySelectorAll('.raster .karte[data-such]'));
+    var laenge = '';
+    karten.forEach(function (k) { k._such = norm(k.getAttribute('data-such')); });
+
+    function filtern() {
+      var woerter = norm(feld.value).split(/\s+/).filter(Boolean);
+      var sichtbar = 0;
+      karten.forEach(function (k) {
+        var ok = (!laenge || k.getAttribute('data-laenge') === laenge) &&
+          woerter.every(function (w) { return k._such.indexOf(w) !== -1; });
+        k.hidden = !ok;
+        if (ok) sichtbar++;
+      });
+      if (leer) leer.hidden = sichtbar > 0;
+    }
+    feld.addEventListener('input', filtern);
+    knoepfe.forEach(function (b) {
+      b.addEventListener('click', function () {
+        laenge = b.getAttribute('data-laenge');
+        knoepfe.forEach(function (x) { x.classList.toggle('aktiv', x === b); });
+        filtern();
+      });
+    });
+  });
 })();

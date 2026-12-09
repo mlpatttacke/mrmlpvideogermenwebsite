@@ -34,7 +34,15 @@
 <section class="kat-kopf">
   <p class="label">Suche</p>
   <h1>Videos durchsuchen</h1>
-  <input id="suchfeld" class="suchfeld-gross" type="search" placeholder="Titel, Kategorie, Serie oder Stichwort..." autofocus>
+  <input id="suchfeld" class="suchfeld-gross" type="search" placeholder="Titel, Kategorie, Reihe oder Stichwort..." autofocus>
+  <div class="such-filter">
+    <label>Kategorie
+      <select id="filter-kat"><option value="">Alle Kategorien</option><option value="Fanfiction-Lesungen">Fanfiction-Lesungen</option><option value="Creepypasta-Vertonungen">Creepypasta-Vertonungen</option><option value="Reactions">Reactions</option><option value="Podcast">Podcast</option><option value="Specials">Specials</option></select>
+    </label>
+    <label>Länge
+      <select id="filter-laenge"><option value="">Alle Längen</option><option value="kurz">Kurz (bis 10 Minuten)</option><option value="mittel">Mittel (10 bis 30 Minuten)</option><option value="lang">Lang (ab 30 Minuten)</option></select>
+    </label>
+  </div>
   <p id="suchinfo" class="anzahl"></p>
 </section>
 <section class="bereich"><div id="treffer" class="raster"></div></section>
