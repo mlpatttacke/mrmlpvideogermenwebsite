@@ -160,6 +160,16 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
 .video-seitenleiste h2 + .karte { margin-top: 0; }
 .video-seitenleiste .karte.kompakt + h2 { margin-top: 26px; }
 
+/* ---------- Geplante Videos (nur Vorschau) ---------- */
+.geplant-marke {
+  position: absolute; left: 8px; top: 8px; z-index: 3; font-size: 12px; font-weight: 700;
+  padding: 3px 8px; border-radius: 6px; background: #ffb547; color: #1a1205;
+}
+.geplant-hinweis {
+  margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; font-size: 14px;
+  background: rgba(255, 181, 71, .12); border: 1px solid rgba(255, 181, 71, .5); color: #ffd79a;
+}
+
 /* ---------- Längen-Bereiche ---------- */
 .laengen-raster { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .laenge-kachel .laenge-symbol {
